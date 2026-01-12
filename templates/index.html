@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎣 Phishing Detection & Awareness Platform</h1>
+
+    <form method="POST">
+        <textarea name="user_input" placeholder="Paste email content or URL here..." required></textarea>
+        <br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+    <div class="result {{ result }}">
+        <h2>Result: {{ result }}</h2>
+        <p><strong>Risk Score:</strong> {{ score }}</p>
+
+        <h3>Why?</h3>
+        <ul>
+            {% for r in reasons %}
+            <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Safety Tips</h3>
+        <ul>
+            <li>Do not click unknown links</li>
+            <li>Verify sender email addresses</li>
+            <li>Never share OTPs or passwords</li>
+            <li>Check URLs carefully before logging in</li>
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
